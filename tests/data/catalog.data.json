@@ -1,0 +1,7 @@
+{
+    "search": {
+        "query": "watch",
+        "expectedUrl": "/busca?q=watch",
+        "expectedProduct": "Smartwatch Pulse X2"
+    }
+}

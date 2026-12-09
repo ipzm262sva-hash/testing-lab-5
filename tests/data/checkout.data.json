@@ -1,0 +1,28 @@
+{
+    "product": {
+        "name": "Smartwatch Pulse X2"
+    },
+    "identification": {
+        "name": "Admin",
+        "email": "admin@loja.com",
+        "phone": "11999999999",
+        "taxId": "12345678900"
+    },
+    "shipping": {
+        "zip": "01000-000",
+        "street": "Av. das Flores",
+        "number": "1000",
+        "complement": "Apto 42",
+        "district": "Centro",
+        "city": "São Paulo",
+        "state": "SP",
+        "deliveryMethod": "Standard delivery (5-7 days)"
+    },
+    "payment": {
+        "method": "Credit card",
+        "cardNumber": "4111111111111111",
+        "cardName": "Admin",
+        "expiry": "12/28",
+        "cvv": "123"
+    }
+}

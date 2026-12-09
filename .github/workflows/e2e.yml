@@ -1,0 +1,70 @@
+name: E2E Tests
+
+on:
+  push:
+    branches: [main, master]
+
+  pull_request:
+    branches: [main, master]
+
+  workflow_dispatch:
+    inputs:
+      test_tag:
+        description: "Select test suite"
+        required: true
+        default: regression
+        type: choice
+        options:
+          - all
+          - smoke
+          - regression
+
+jobs:
+  e2e:
+    name: Playwright E2E
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run E2E tests
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          TEST_TAG: ${{ inputs.test_tag }}
+        run: |
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            pnpm test:e2e:smoke
+          elif [[ "$EVENT_NAME" == "push" ]]; then
+            pnpm test:e2e:regression
+          elif [[ "$TEST_TAG" == "all" ]]; then
+            pnpm test:e2e
+          else
+            pnpm "test:e2e:$TEST_TAG"
+          fi
+
+      - name: Upload test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14
